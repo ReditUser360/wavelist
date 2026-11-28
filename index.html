@@ -1530,6 +1530,63 @@
     font-size: 0.85rem;
   }
 
+
+  /* ============================================================
+     EVENT PAGE - toned down, mysterious
+     Nav button kept in the same vibrant purple style, but at 60%
+     opacity so it doesn't blind on a dark site.
+     Event page itself is just the emoji as plain text - no purple
+     box, no glow, no animation.
+     ============================================================ */
+  .nav-links button[data-page="event"] {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #c400ff 0%, #a100ff 45%, #7a00ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 10px rgba(193, 0, 255, 0.35), 0 0 18px rgba(168, 0, 255, 0.20);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    opacity: 0.6;
+  }
+  .nav-links button[data-page="event"]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.30), transparent);
+    transform: skewX(-20deg);
+    animation: event-shimmer 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .nav-links button[data-page="event"]:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #e100ff 0%, #b800ff 45%, #8a00ff 100%);
+    box-shadow: 0 0 14px rgba(225, 0, 255, 0.45), 0 0 24px rgba(184, 0, 255, 0.25);
+    transform: translateY(-1px);
+    opacity: 0.85;
+  }
+  .nav-links button[data-page="event"].active {
+    color: #fff;
+    background: linear-gradient(135deg, #e100ff 0%, #b800ff 45%, #8a00ff 100%);
+    box-shadow: 0 0 14px rgba(225, 0, 255, 0.50), 0 0 26px rgba(184, 0, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    opacity: 0.85;
+  }
+  @keyframes event-shimmer {
+    0%, 55% { left: -80%; }
+    85%, 100% { left: 130%; }
+  }
+
+  /* Event page: just the emoji, plain text, horizontally centered */
+  .event-eyes {
+    font-size: clamp(7rem, 22vw, 13rem);
+    line-height: 1;
+    text-align: center;
+    user-select: none;
+  }
+
   @media (max-width: 900px) {
     .level-modal-header {
       grid-template-columns: 1fr;
@@ -1620,6 +1677,7 @@
     <button data-page="leaderboard" onclick="showPage('leaderboard')">Leaderboard</button>
     <button data-page="submit" onclick="showPage('submit')">Submit</button>
     <button data-page="account" onclick="showPage('account')">Account</button>
+    <button data-page="event" onclick="showPage('event')">👀 Event</button>
   </div>
 </nav>
 
@@ -2120,13 +2178,18 @@
   </div>
 </div>
 
+<!-- EVENT -->
+<div class="page" id="page-event">
+  <div class="event-eyes" role="img" aria-label="Eyes watching">👀</div>
+</div>
+
 <div class="discord-callout">
   This website is intended for members of our Discord server. Not a member yet?
   <a href="https://discord.gg/SbCD9PZ6zT" target="_blank" rel="noopener" class="external-link">Join here</a>.
 </div>
 
 <footer>
-  Wavelist 2026 · SaturnGD47 · v1.2.2
+  Wavelist 2026 · SaturnGD47 · v1.2.3
 </footer>
 
 <!-- Clear record form confirmation modal -->
