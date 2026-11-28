@@ -1532,11 +1532,9 @@
 
 
   /* ============================================================
-     EVENT PAGE - toned down, mysterious
-     Nav button kept in the same vibrant purple style, but at 60%
-     opacity so it doesn't blind on a dark site.
-     Event page itself is just the emoji as plain text - no purple
-     box, no glow, no animation.
+     EVENT PAGE - same card style as main list, no rank / verifier / embed
+     Ordered alphabetically. Status drives the colour.
+     Nav button kept at 60% opacity so it doesn't blind on dark mode.
      ============================================================ */
   .nav-links button[data-page="event"] {
     position: relative;
@@ -1568,24 +1566,682 @@
     transform: translateY(-1px);
     opacity: 0.85;
   }
-  .nav-links button[data-page="event"].active {
+  .nav-links button[data-page="event"].active,
+  .nav-links button[data-page="event"].active:hover {
     color: #fff;
     background: linear-gradient(135deg, #e100ff 0%, #b800ff 45%, #8a00ff 100%);
     box-shadow: 0 0 14px rgba(225, 0, 255, 0.50), 0 0 26px rgba(184, 0, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-    opacity: 0.85;
+    opacity: 1;
   }
   @keyframes event-shimmer {
     0%, 55% { left: -80%; }
     85%, 100% { left: 130%; }
   }
 
-  /* Event page: just the emoji, plain text, horizontally centered */
-  .event-eyes {
-    font-size: clamp(7rem, 22vw, 13rem);
-    line-height: 1;
-    text-align: center;
-    user-select: none;
+  /* ============================================================
+     EVENT PAGE - completely different look / feel
+     Vibrant purple + pink, like the Event button.
+     Glowing page shell, gradient title, hero banner, sparkles.
+     FULL-WIDTH: breaks out of the 1100px .page container so there
+     is no empty space on the left / right - edge to edge.
+     ============================================================ */
+  #page-event {
+    position: relative;
+    overflow: hidden;
+    max-width: none;
+    width: 100%;
+    margin: 1rem 0;
+    padding: 2.75rem clamp(1.25rem, 4vw, 4.5rem) 2.75rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid rgba(255, 0, 255, 0.38);
+    border-bottom: 1px solid rgba(255, 0, 255, 0.38);
+    background:
+      radial-gradient(640px 320px at 8% 0%, rgba(255, 0, 229, 0.24), transparent 62%),
+      radial-gradient(720px 360px at 92% 8%, rgba(168, 0, 255, 0.28), transparent 62%),
+      radial-gradient(560px 320px at 50% 108%, rgba(255, 77, 196, 0.20), transparent 62%),
+      linear-gradient(180deg, rgba(122, 0, 255, 0.16), rgba(24, 10, 40, 0.72));
+    box-shadow: 0 0 42px rgba(196, 0, 255, 0.28), 0 0 90px rgba(255, 0, 229, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
+  #page-event::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff00e5, #c400ff, #7a00ff, #ff4dc4, #ff00e5);
+    background-size: 200% 100%;
+    animation: event-gradient-slide 4s linear infinite;
+    z-index: 2;
+  }
+  #page-event::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #page-event > * {
+    position: relative;
+    z-index: 1;
+  }
+  @keyframes event-gradient-slide {
+    0% { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+  }
+  #page-event .page-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+  .event-badge {
+    display: inline-block;
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    color: #fff;
+    background: linear-gradient(90deg, #ff00e5, #a100ff);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 20px rgba(255, 0, 229, 0.55), 0 0 34px rgba(168, 0, 255, 0.30);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    margin-bottom: 0.95rem;
+    animation: event-badge-pulse 2.8s ease-in-out infinite;
+  }
+  @keyframes event-badge-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 229, 0.55), 0 0 34px rgba(168, 0, 255, 0.30); }
+    50% { transform: scale(1.04); box-shadow: 0 0 26px rgba(255, 0, 229, 0.75), 0 0 44px rgba(168, 0, 255, 0.42); }
+  }
+  #page-event .page-header h2 {
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ff00e5 0%, #ff4dc4 28%, #c400ff 56%, #8a00ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255, 0, 229, 0.35));
+    margin-bottom: 0.6rem;
+  }
+  #page-event .page-header p {
+    color: #eedcff;
+    font-size: 1.06rem;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  }
+  .event-hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.6rem;
+    padding: 1.45rem 1.6rem 1.35rem;
+    border-radius: 20px;
+    text-align: left;
+    background: linear-gradient(135deg, rgba(255, 0, 229, 0.20), rgba(122, 0, 255, 0.26), rgba(255, 77, 196, 0.16));
+    border: 1px solid rgba(255, 0, 255, 0.48);
+    box-shadow: 0 0 26px rgba(196, 0, 255, 0.32), inset 0 0 28px rgba(255, 0, 229, 0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .event-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transform: skewX(-20deg);
+    animation: event-shimmer 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .event-hero strong {
+    display: block;
+    font-size: 1.18rem;
+    line-height: 1.45;
+    color: #fff;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  }
+  .event-hero span {
+    display: block;
+    margin-top: 0.35rem;
+    color: #f3d9ff;
+    line-height: 1.65;
+    font-size: 0.98rem;
+  }
+  .event-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.05rem;
+  }
+  .event-hero-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0;
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  /* Live countdown - Days / Hours / Minutes / Seconds */
+  .event-countdown {
+    margin-top: 1.4rem;
+    padding: 1.15rem 1.25rem 1rem;
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: inset 0 0 24px rgba(255, 0, 229, 0.12);
+    text-align: center;
+  }
+  .event-countdown-label {
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    font-size: 0.80rem;
+    text-transform: uppercase;
+    color: #f3d9ff;
+  }
+  .event-countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+  }
+  .event-countdown-unit {
+    min-width: 76px;
+    padding: 0.65rem 0.5rem 0.55rem;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 0, 229, 0.22), rgba(122, 0, 255, 0.22));
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 0 16px rgba(255, 0, 229, 0.25);
+  }
+  .event-countdown-unit span {
+    display: block;
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .event-countdown-unit small {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #eedcff;
+  }
+  .event-countdown-sep {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ff8bf3;
+    line-height: 1;
+  }
+  .event-countdown-end {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: #eedcff;
+    line-height: 1.5;
+  }
+  /* "What time is that for me?" link - next to the end-time line */
+  .event-timezones-link {
+    color: #ff8bf3;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .event-timezones-link:hover {
+    color: #fff;
+  }
+  /* Timezones modal - WIDER, scrollbar hidden but still scrollable */
+  #event-timezones-modal .level-modal {
+    width: min(920px, 92vw);
+    max-width: 920px;
+    padding: 2rem 2.5rem 1.75rem;
+    border: 1px solid rgba(255, 0, 255, 0.48);
+    background: linear-gradient(180deg, rgba(58, 8, 88, 0.96), rgba(18, 18, 31, 0.96));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 42px rgba(196, 0, 255, 0.35);
+    overflow: hidden;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  #event-timezones-modal .level-modal::-webkit-scrollbar {
+    display: none;
+  }
+  #event-timezones-modal .level-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff00e5, #c400ff, #7a00ff, #ff4dc4);
+  }
+  #event-timezones-modal .level-modal-title {
+    background: linear-gradient(90deg, #ff8bf3, #e0aaff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .event-timezones-intro {
+    margin: 0.5rem 0 1rem;
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .event-timezones-you {
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: rgba(255, 0, 229, 0.12);
+    border: 1px solid rgba(255, 0, 255, 0.38);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .event-timezones-you strong {
+    color: #fff;
+  }
+  .event-timezones-list {
+    overflow-y: auto;
+    max-height: 46vh;
+    padding-right: 0.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .event-timezones-list::-webkit-scrollbar {
+    display: none;
+  }
+  .event-timezones-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.65rem 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .event-timezones-row:last-child {
+    border-bottom: none;
+  }
+  .event-timezones-zone {
+    color: #f3d9ff;
+  }
+  .event-timezones-zone strong {
+    color: #fff;
+  }
+  .event-timezones-time {
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  /* ============================================================
+     EVENT START TIMEZONES MODAL - plain site styling.
+     Copy of the end timezones modal's layout, but WITHOUT the
+     vibrant purple / pink event CSS. Used only by the pre-start
+     countdown. The vibrant modal stays for the end countdown.
+     ============================================================ */
+  #event-start-timezones-modal .level-modal {
+    width: min(920px, 92vw);
+    max-width: 920px;
+    padding: 2rem 2.5rem 1.75rem;
+    overflow: hidden;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  #event-start-timezones-modal .level-modal::-webkit-scrollbar {
+    display: none;
+  }
+  .event-start-timezones-intro {
+    margin: 0.5rem 0 1rem;
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .event-start-timezones-you {
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .event-start-timezones-you strong {
+    color: var(--text);
+  }
+  .event-start-timezones-list {
+    overflow-y: auto;
+    max-height: 46vh;
+    padding-right: 0.35rem;
+    border-top: 1px solid var(--glass-border);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .event-start-timezones-list::-webkit-scrollbar {
+    display: none;
+  }
+  .event-start-timezones-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.65rem 0.25rem;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .event-start-timezones-row:last-child {
+    border-bottom: none;
+  }
+  .event-start-timezones-zone {
+    color: var(--text-dim);
+  }
+  .event-start-timezones-zone strong {
+    color: var(--text);
+  }
+  .event-start-timezones-time {
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Ended screen - replaces ALL Event page content when the timer hits zero */
+  #event-ended {
+    text-align: center;
+    padding: 3.5rem 1rem 3.5rem;
+  }
+  .event-ended-badge {
+    display: inline-block;
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    color: #fff;
+    background: linear-gradient(90deg, #ff00e5, #a100ff);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 20px rgba(255, 0, 229, 0.55);
+  }
+  .event-ended-message {
+    font-size: clamp(1.4rem, 4vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.45;
+    color: #fff;
+    max-width: 760px;
+    margin: 1.25rem auto 0;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+  }
+  .event-divider {
+    height: 2px;
+    margin: 1.75rem 0 1.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #ff00e5, #c400ff, #ff4dc4, transparent);
+    box-shadow: 0 0 16px rgba(255, 0, 229, 0.45);
+    opacity: 0.9;
+  }
+  .event-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(168, 0, 255, 0.10);
+    border: 1px solid rgba(196, 0, 255, 0.36);
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 0 18px rgba(196, 0, 255, 0.12);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  .event-row:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 0, 229, 0.62);
+    background: rgba(196, 0, 255, 0.17);
+    box-shadow: 0 0 24px rgba(255, 0, 229, 0.22);
+  }
+  .event-row.verified {
+    background: rgba(74, 222, 128, 0.10);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    box-shadow: none;
+  }
+  .event-row.verified:hover {
+    background: rgba(74, 222, 128, 0.14);
+    border-color: rgba(74, 222, 128, 0.50);
+    box-shadow: 0 0 18px rgba(74, 222, 128, 0.15);
+  }
+  .event-row.pending {
+    background: rgba(250, 204, 21, 0.10);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    box-shadow: none;
+  }
+  .event-row.pending:hover {
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.50);
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.15);
+  }
+  .event-status {
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 0, 229, 0.10);
+    color: #f0abfc;
+    text-align: center;
+  }
+  .event-status.verified {
+    color: #86efac;
+    border-color: rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.10);
+  }
+  .event-status.pending {
+    color: #fde047;
+    border-color: rgba(250, 204, 21, 0.35);
+    background: rgba(250, 204, 21, 0.10);
+  }
+  #event-level-modal .level-modal {
+    max-width: 560px;
+    padding: 2rem 2rem 1.75rem;
+    border: 1px solid rgba(255, 0, 255, 0.48);
+    background: linear-gradient(180deg, rgba(58, 8, 88, 0.96), rgba(18, 18, 31, 0.96));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 42px rgba(196, 0, 255, 0.35);
+    overflow: hidden;
+  }
+  #event-level-modal .level-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff00e5, #c400ff, #7a00ff, #ff4dc4);
+  }
+  #event-level-modal .level-modal-info {
+    padding-right: 0;
+  }
+  #event-level-modal .level-modal-title {
+    background: linear-gradient(90deg, #ff8bf3, #e0aaff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .event-modal-status {
+    font-weight: 700;
+  }
+  .event-modal-status.verified {
+    color: #86efac;
+  }
+  .event-modal-status.pending {
+    color: #fde047;
+  }
+  .event-modal-status.open {
+    color: #f0abfc;
+  }
+  .event-modal-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+  .event-modal-action .btn {
+    width: auto;
+    min-width: 280px;
+    max-width: 100%;
+  }
+  .event-modal-action .btn.primary {
+    background: linear-gradient(135deg, #e100ff 0%, #b800ff 45%, #8a00ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 16px rgba(225, 0, 255, 0.40);
+    color: #fff;
+  }
+  .event-modal-note {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    text-align: center;
+  }
+  /* ============================================================
+     EVENT PRE-START - plain site styling, NOT the vibrant
+     purple / pink live-event styling. Shown until Dec 1, 2026.
+     When #page-event has .pre-start, the vibrant shell is turned
+     off so the page looks like the rest of the site.
+     ============================================================ */
+  #page-event.pre-start {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+  #page-event.pre-start::before,
+  #page-event.pre-start::after {
+    display: none;
+  }
+  #page-event.pre-start .page-header {
+    text-align: left;
+  }
+  #page-event.pre-start .page-header h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: var(--text);
+    filter: none;
+  }
+  #page-event.pre-start .page-header p {
+    color: var(--text-dim);
+    text-shadow: none;
+    font-size: 1rem;
+  }
+  .event-start-countdown {
+    margin-top: 1.75rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    text-align: center;
+  }
+  .event-start-countdown-label {
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    font-size: 0.80rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .event-start-countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+  }
+  .event-start-countdown-unit {
+    min-width: 76px;
+    padding: 0.65rem 0.5rem 0.55rem;
+    border-radius: 14px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+  .event-start-countdown-unit span {
+    display: block;
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .event-start-countdown-unit small {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .event-start-countdown-sep {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-dim);
+    line-height: 1;
+  }
+  .event-start-countdown-end {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  #event-not-started .event-timezones-link {
+    color: var(--accent-2);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #event-not-started .event-timezones-link:hover {
+    color: var(--text);
+  }
+  #page-event #event-locked .empty-state {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f3d9ff;
+  }
+
 
   @media (max-width: 900px) {
     .level-modal-header {
@@ -1616,6 +2272,64 @@
       grid-template-columns: 1fr;
       gap: 1rem;
       padding: 1rem;
+    }
+    .event-row {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .event-status {
+      text-align: left;
+      justify-self: start;
+    }
+    #page-event {
+      margin: 0.75rem 0;
+      padding: 2rem 1rem 2rem;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+    .event-hero {
+      padding: 1.15rem 1.15rem 1.05rem;
+    }
+    .event-hero strong {
+      font-size: 1.06rem;
+    }
+    .event-countdown-unit {
+      min-width: 62px;
+      padding: 0.55rem 0.35rem 0.45rem;
+    }
+    .event-countdown-sep {
+      font-size: 1.4rem;
+    }
+    #event-ended {
+      padding: 2.5rem 0.5rem 2.5rem;
+    }
+    #event-timezones-modal .level-modal {
+      width: calc(100vw - 2rem);
+      padding: 1.5rem 1.25rem 1.25rem;
+    }
+    #event-start-timezones-modal .level-modal {
+      width: calc(100vw - 2rem);
+      padding: 1.5rem 1.25rem 1.25rem;
+    }
+    #page-event.pre-start {
+      padding: 2.5rem 1rem;
+    }
+    .event-start-countdown-unit {
+      min-width: 62px;
+      padding: 0.55rem 0.35rem 0.45rem;
+    }
+    .event-start-countdown-sep {
+      font-size: 1.4rem;
+    }
+    #event-level-modal .level-modal {
+      max-width: 100%;
+      padding: 1.75rem 1.25rem 1.5rem;
+    }
+    .event-modal-action .btn {
+      min-width: 0;
+      width: 100%;
     }
     .level-iframe-wrap {
       width: 100%;
@@ -2180,7 +2894,100 @@
 
 <!-- EVENT -->
 <div class="page" id="page-event">
-  <div class="event-eyes" role="img" aria-label="Eyes watching">👀</div>
+  <div id="event-not-started" style="display:none">
+    <div class="page-header">
+      <h2>Verify or Vanish</h2>
+      <p>The December live event hasn't started yet.</p>
+    </div>
+    <div class="event-start-countdown" id="event-start-countdown">
+      <div class="event-start-countdown-label">Event starts in</div>
+      <div class="event-start-countdown-timer">
+        <div class="event-start-countdown-unit"><span id="event-start-countdown-days">--</span><small>Days</small></div>
+        <div class="event-start-countdown-sep">:</div>
+        <div class="event-start-countdown-unit"><span id="event-start-countdown-hours">--</span><small>Hours</small></div>
+        <div class="event-start-countdown-sep">:</div>
+        <div class="event-start-countdown-unit"><span id="event-start-countdown-minutes">--</span><small>Minutes</small></div>
+        <div class="event-start-countdown-sep">:</div>
+        <div class="event-start-countdown-unit"><span id="event-start-countdown-seconds">--</span><small>Seconds</small></div>
+      </div>
+      <div class="event-start-countdown-end">Starts December 1, 2026 at 12:00 AM GMT (UTC+0) &middot; <a href="#" class="event-timezones-link" onclick="openEventStartTimezonesModal(); return false;">What time is that for me?</a></div>
+    </div>
+  </div>
+  <div id="event-main">
+  <div class="page-header">
+    <div class="event-badge">LIVE EVENT</div>
+    <h2>Verify or Vanish</h2>
+    <p>Open verifications ranging from easy-hard demon difficulty</p>
+    <div class="event-hero">
+      <strong>Fifteen levels needing to be verified before the new year.</strong>
+      <span>Pick an open level, submit your verification video, and wait for it to be added.</span>
+      <div class="event-hero-meta">
+        <span>All verifications close in 2027</span>
+        <span>🟪 = Open and ready to claim</span>
+        <span>🟨 = Claimed and under review</span>
+        <span>🟩 = Verified and added to the list</span>
+      </div>
+    </div>
+    <div class="event-countdown" id="event-countdown">
+      <div class="event-countdown-label">Event ends in</div>
+      <div class="event-countdown-timer">
+        <div class="event-countdown-unit"><span id="event-countdown-days">--</span><small>Days</small></div>
+        <div class="event-countdown-sep">:</div>
+        <div class="event-countdown-unit"><span id="event-countdown-hours">--</span><small>Hours</small></div>
+        <div class="event-countdown-sep">:</div>
+        <div class="event-countdown-unit"><span id="event-countdown-minutes">--</span><small>Minutes</small></div>
+        <div class="event-countdown-sep">:</div>
+        <div class="event-countdown-unit"><span id="event-countdown-seconds">--</span><small>Seconds</small></div>
+      </div>
+      <div class="event-countdown-end">Ends January 1, 2027 at 12:00 AM GMT (UTC+0) &middot; <a href="#" class="event-timezones-link" onclick="openEventTimezonesModal(); return false;">What time is that for me?</a></div>
+    </div>
+  </div>
+
+  <div class="event-divider"></div>
+
+  <div id="event-locked" style="display:none">
+    <div class="empty-state">
+      <strong>Sign in required</strong>
+      Please sign in or create an account to participate in the event
+    </div>
+  </div>
+
+  <div id="event-content-wrap">
+    <div id="event-content">
+      <div class="loading">Loading event levels…</div>
+    </div>
+  </div>
+  </div>
+  <div id="event-ended" style="display:none">
+    <div class="event-ended-badge">EVENT ENDED</div>
+    <p class="event-ended-message">The December 2026 live event "Verify or Vanish" has officially ended and you can no longer submit verifications for this event.</p>
+  </div>
+</div>
+
+<!-- Event timezones modal -->
+<div class="modal-overlay" id="event-timezones-modal">
+  <div class="modal level-modal">
+    <h3 class="level-modal-title">What time is that for me?</h3>
+    <p class="event-timezones-intro" id="event-timezones-intro">The event ends at one single instant &mdash; January 1, 2027 at 12:00 AM GMT. Every row below is that same moment, shown on a different clock. Offsets are as they are on that date, including daylight saving time.</p>
+    <div class="event-timezones-you" id="event-timezones-you"></div>
+    <div class="event-timezones-list" id="event-timezones-list"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEventTimezonesModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Event start timezones modal - plain site styling, no vibrant event CSS -->
+<div class="modal-overlay" id="event-start-timezones-modal">
+  <div class="modal level-modal">
+    <h3 class="level-modal-title">What time is that for me?</h3>
+    <p class="event-start-timezones-intro">The event starts at one single instant &mdash; December 1, 2026 at 12:00 AM GMT. Every row below is that same moment, shown on a different clock. Offsets are as they are on that date, including daylight saving time.</p>
+    <div class="event-start-timezones-you" id="event-start-timezones-you"></div>
+    <div class="event-start-timezones-list" id="event-start-timezones-list"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEventStartTimezonesModal()">Close</button>
+    </div>
+  </div>
 </div>
 
 <div class="discord-callout">
@@ -2189,7 +2996,7 @@
 </div>
 
 <footer>
-  Wavelist 2026 · SaturnGD47 · v1.2.3
+  Wavelist 2026 · SaturnGD47 · v1.3.0
 </footer>
 
 <!-- Clear record form confirmation modal -->
@@ -2385,6 +3192,58 @@
   </div>
 </div>
 
+<!-- Event level details modal -->
+<div class="modal-overlay" id="event-level-modal">
+  <div class="level-modal">
+    <button class="level-modal-close" onclick="closeEventLevelModal()" title="Close">&times;</button>
+    <div class="level-modal-info">
+      <div class="level-modal-title" id="event-modal-title">—</div>
+      <div class="level-modal-info-row">
+        <div class="level-modal-info-label">Creator(s):</div>
+        <div class="level-modal-info-value" id="event-modal-creators">—</div>
+      </div>
+      <div class="level-modal-info-row">
+        <div class="level-modal-info-label">Publisher:</div>
+        <div class="level-modal-info-value" id="event-modal-publisher">—</div>
+      </div>
+      <div class="level-modal-info-row">
+        <div class="level-modal-info-label">Status:</div>
+        <div class="level-modal-info-value"><span class="event-modal-status" id="event-modal-status">—</span></div>
+      </div>
+      <div class="event-modal-action" id="event-modal-action"></div>
+      <div class="event-modal-note" id="event-modal-note" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Submit verification video modal -->
+<div class="modal-overlay" id="event-verify-modal">
+  <div class="modal">
+    <h3>Submit verification video</h3>
+    <p>Please enter a YouTube link to your verification video in either a watch form or short form (preferably a watch form). PLEASE review all the verification requirements listed on the submit page before submitting to avoid your video getting rejected.</p>
+    <div class="form-group" style="margin-top:1.25rem">
+      <label>Verification video link</label>
+      <input type="text" id="event-verify-video" placeholder="https://www.youtube.com/watch?v=..." />
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="openEventVerifyCancelModal()">Cancel</button>
+      <button class="btn primary" id="event-verify-submit-btn" onclick="submitEventVerification()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel verification submission confirmation -->
+<div class="modal-overlay" id="event-verify-cancel-modal">
+  <div class="modal">
+    <h3>Cancel submission?</h3>
+    <p>Are you sure you want to cancel? Your verification video link will not be submitted.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEventVerifyCancelModal()">Keep editing</button>
+      <button class="btn danger" onclick="confirmEventVerifyCancel()">Cancel submission</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2408,6 +3267,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (name === 'leaderboard') renderLeaderboard();
+    if (name === 'event') { updateEventState(); updateEventStartCountdown(); updateEventCountdown(); if (isEventEnded() || !isEventStarted()) { stopEventAutoRefresh(); } else { updateEventGate(); if (currentUserLoggedIn) { renderEventLevels(); } startEventAutoRefresh(); } } else { stopEventAutoRefresh(); }
     if (name === 'submit') updateSubmitGate();
     if (name === 'account') renderAccountStats();
   }
@@ -2909,6 +3769,8 @@
 
     renderHeroAuthButtons(!!user);
     updateSubmitGate();
+    updateEventGate();
+    if (!!user && document.getElementById('page-event')?.classList.contains('active')) { renderEventLevels(); startEventAutoRefresh(); } else if (!user) { stopEventAutoRefresh(); }
   }
 
   function renderHeroAuthButtons(loggedIn) {
@@ -3115,6 +3977,588 @@
     navigator.clipboard.writeText(id)
       .then(() => toast(`Copied level ID: ${id}`))
       .catch(() => toast('Failed to copy'));
+  }
+
+  /* ============================================================
+     EVENT - OPEN VERIFICATIONS
+     Gated like Submit page: only signed-in users can see / participate.
+     State is driven ONLY by verification_video in event_levels:
+       ''          = Not verified yet / open
+       'verified'  = Verified / added to list
+       other text  = Verification under review (YouTube link)
+     Event ends 2027-01-01 - no new submissions after that.
+     Auto-refreshes every 10s while on the Event page so a level
+     that someone else just submitted for flips to Under review
+     for everyone else. The submit itself is also atomic
+     (only succeeds if still open), so even two submits inside
+     the same 10s window can't override each other.
+     ============================================================ */
+  // Event ends at ONE fixed instant for everyone: Jan 1, 2027 at 12:00 AM GMT
+  // (UTC+0). GMT is the universal anchor - every other time zone is just
+  // that same moment shown on a different clock. Using a UTC timestamp
+  // means it does NOT shift per visitor.
+  // Event starts at ONE fixed instant for everyone: Dec 1, 2026 at 12:00 AM GMT
+  // (UTC+0). Same idea as the end date - GMT is the universal anchor.
+  // Event starts at ONE fixed instant for everyone: Dec 1, 2026 at 12:00 AM GMT
+  // (UTC+0). Same idea as the end date - GMT is the universal anchor.
+  const REAL_EVENT_START_DATE = new Date('2026-12-01T00:00:00Z');
+  const EVENT_START_DATE = new Date(REAL_EVENT_START_DATE);
+  const REAL_EVENT_END_DATE = new Date('2027-01-01T00:00:00Z');
+  const EVENT_END_DATE = new Date(REAL_EVENT_END_DATE);
+  const EVENT_REFRESH_MS = 10000;
+  let currentEventLevelId = null;
+  let eventRefreshInterval = null;
+
+  function isEventEnded() {
+    return new Date() >= EVENT_END_DATE;
+  }
+
+  function isEventStarted() {
+    return new Date() >= EVENT_START_DATE;
+  }
+
+  let eventCountdownInterval = null;
+  let eventStartCountdownInterval = null;
+
+  // Three states: 'not-started' (plain countdown) -> 'live' (vibrant event)
+  // -> 'ended' (ended screen). Exactly one is visible at a time.
+  // BUG FIX: this runs every second from the countdowns. It used to
+  // close the timezones modals on EVERY tick, so opening the modal
+  // in the pre-start state flashed it for <1s and then it vanished.
+  // Now modals are only closed when the state actually CHANGES
+  // (e.g. pre-start -> live, or live -> ended). Same-state ticks
+  // just re-apply the show/hide styles and leave open modals alone.
+  let lastEventState = null;
+
+  function updateEventState() {
+    const page = document.getElementById('page-event');
+    const notStartedEl = document.getElementById('event-not-started');
+    const main = document.getElementById('event-main');
+    const endedEl = document.getElementById('event-ended');
+    if (!main || !endedEl || !notStartedEl) return isEventEnded() ? 'ended' : (!isEventStarted() ? 'not-started' : 'live');
+    const state = isEventEnded() ? 'ended' : (!isEventStarted() ? 'not-started' : 'live');
+    const stateChanged = (state !== lastEventState);
+    lastEventState = state;
+    if (state === 'ended') {
+      notStartedEl.style.display = 'none';
+      main.style.display = 'none';
+      endedEl.style.display = 'block';
+      page?.classList.remove('pre-start');
+    } else if (state === 'not-started') {
+      notStartedEl.style.display = 'block';
+      main.style.display = 'none';
+      endedEl.style.display = 'none';
+      page?.classList.add('pre-start');
+    } else {
+      notStartedEl.style.display = 'none';
+      main.style.display = 'block';
+      endedEl.style.display = 'none';
+      page?.classList.remove('pre-start');
+    }
+    // Only on a real transition: stop auto-refresh and close any
+    // open event modals (including the timezones modals). On every
+    // other 1-second tick, do NOT touch modals.
+    if (stateChanged && state !== 'live') {
+      stopEventAutoRefresh();
+      ['event-level-modal', 'event-verify-modal', 'event-verify-cancel-modal', 'event-timezones-modal', 'event-start-timezones-modal'].forEach(id => {
+        document.getElementById(id)?.classList.remove('show');
+      });
+      currentEventLevelId = null;
+    }
+    return state;
+  }
+
+  // Kept for existing callers - true only when fully ended.
+  function updateEventEndedState() {
+    return updateEventState() === 'ended';
+  }
+
+  function updateEventStartCountdown() {
+    if (updateEventState() !== 'not-started') return;
+    const daysEl = document.getElementById('event-start-countdown-days');
+    const hoursEl = document.getElementById('event-start-countdown-hours');
+    const minutesEl = document.getElementById('event-start-countdown-minutes');
+    const secondsEl = document.getElementById('event-start-countdown-seconds');
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+    const diff = EVENT_START_DATE - new Date();
+    if (diff <= 0) {
+      updateEventState();
+      updateEventCountdown();
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    daysEl.textContent = String(days);
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  function startEventStartCountdown() {
+    if (eventStartCountdownInterval) return;
+    updateEventStartCountdown();
+    eventStartCountdownInterval = setInterval(updateEventStartCountdown, 1000);
+  }
+
+  function updateEventCountdown() {
+    const _state = updateEventState();
+    if (_state !== 'live') return;
+    const daysEl = document.getElementById('event-countdown-days');
+    const hoursEl = document.getElementById('event-countdown-hours');
+    const minutesEl = document.getElementById('event-countdown-minutes');
+    const secondsEl = document.getElementById('event-countdown-seconds');
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+    const diff = EVENT_END_DATE - new Date();
+    if (diff <= 0) {
+      updateEventState();
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    daysEl.textContent = String(days);
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  function startEventCountdown() {
+    if (eventCountdownInterval) return;
+    updateEventCountdown();
+    eventCountdownInterval = setInterval(updateEventCountdown, 1000);
+  }
+
+  const EVENT_TIMEZONES = [
+    { abbr: 'AoE',   offset: 'UTC-12',    offsetMinutes: -720, examples: 'Baker Island' },
+    { abbr: 'SST',   offset: 'UTC-11',    offsetMinutes: -660, examples: 'American Samoa, Niue' },
+    { abbr: 'HST',   offset: 'UTC-10',    offsetMinutes: -600, examples: 'Hawaii' },
+    { abbr: 'MART',  offset: 'UTC-9:30',  offsetMinutes: -570, examples: 'Marquesas Islands' },
+    { abbr: 'AKST',  offset: 'UTC-9',     offsetMinutes: -540, examples: 'Alaska' },
+    { abbr: 'PST',   offset: 'UTC-8',     offsetMinutes: -480, examples: 'Pacific Time \u2014 Los Angeles, Vancouver' },
+    { abbr: 'MST',   offset: 'UTC-7',     offsetMinutes: -420, examples: 'Mountain Time \u2014 Denver, Phoenix' },
+    { abbr: 'CST',   offset: 'UTC-6',     offsetMinutes: -360, examples: 'Central Time \u2014 Chicago, Mexico City' },
+    { abbr: 'EST',   offset: 'UTC-5',     offsetMinutes: -300, examples: 'Eastern Time \u2014 New York, Toronto' },
+    { abbr: 'AST',   offset: 'UTC-4',     offsetMinutes: -240, examples: 'Atlantic Time \u2014 Halifax, Puerto Rico' },
+    { abbr: 'NST',   offset: 'UTC-3:30',  offsetMinutes: -210, examples: 'Newfoundland \u2014 St. John\u2019s' },
+    { abbr: 'BRT',   offset: 'UTC-3',     offsetMinutes: -180, examples: 'Bras\u00edlia, Buenos Aires' },
+    { abbr: 'GST',   offset: 'UTC-2',     offsetMinutes: -120, examples: 'South Georgia, Fernando de Noronha' },
+    { abbr: 'AZOT',  offset: 'UTC-1',     offsetMinutes: -60,  examples: 'Azores' },
+    { abbr: 'GMT',   offset: 'UTC+0',     offsetMinutes: 0,    examples: 'London, Lisbon, Accra' },
+    { abbr: 'CET',   offset: 'UTC+1',     offsetMinutes: 60,   examples: 'Berlin, Paris, Madrid' },
+    { abbr: 'EET',   offset: 'UTC+2',     offsetMinutes: 120,  examples: 'Athens, Cairo, Johannesburg' },
+    { abbr: 'MSK',   offset: 'UTC+3',     offsetMinutes: 180,  examples: 'Moscow, Istanbul, Riyadh' },
+    { abbr: 'IRST',  offset: 'UTC+3:30',  offsetMinutes: 210,  examples: 'Tehran' },
+    { abbr: 'GST',   offset: 'UTC+4',     offsetMinutes: 240,  examples: 'Dubai, Baku (Gulf)' },
+    { abbr: 'AFT',   offset: 'UTC+4:30',  offsetMinutes: 270,  examples: 'Kabul' },
+    { abbr: 'PKT',   offset: 'UTC+5',     offsetMinutes: 300,  examples: 'Karachi, Tashkent' },
+    { abbr: 'IST',   offset: 'UTC+5:30',  offsetMinutes: 330,  examples: 'India \u2014 Mumbai, Delhi, Kolkata' },
+    { abbr: 'NPT',   offset: 'UTC+5:45',  offsetMinutes: 345,  examples: 'Nepal \u2014 Kathmandu' },
+    { abbr: 'BST',   offset: 'UTC+6',     offsetMinutes: 360,  examples: 'Dhaka, Almaty (Bangladesh)' },
+    { abbr: 'MMT',   offset: 'UTC+6:30',  offsetMinutes: 390,  examples: 'Yangon' },
+    { abbr: 'ICT',   offset: 'UTC+7',     offsetMinutes: 420,  examples: 'Bangkok, Jakarta, Hanoi' },
+    { abbr: 'CST',   offset: 'UTC+8',     offsetMinutes: 480,  examples: 'China, Singapore, Perth' },
+    { abbr: 'ACWST', offset: 'UTC+8:45',  offsetMinutes: 525,  examples: 'Eucla' },
+    { abbr: 'JST',   offset: 'UTC+9',     offsetMinutes: 540,  examples: 'Tokyo, Seoul' },
+    { abbr: 'ACST',  offset: 'UTC+9:30',  offsetMinutes: 570,  examples: 'Darwin' },
+    { abbr: 'AEST',  offset: 'UTC+10',    offsetMinutes: 600,  examples: 'Brisbane, Guam' },
+    { abbr: 'ACDT',  offset: 'UTC+10:30', offsetMinutes: 630,  examples: 'Adelaide' },
+    { abbr: 'AEDT',  offset: 'UTC+11',    offsetMinutes: 660,  examples: 'Sydney, Melbourne, Noumea' },
+    { abbr: 'FJT',   offset: 'UTC+12',    offsetMinutes: 720,  examples: 'Fiji, Kamchatka, Norfolk Island' },
+    { abbr: 'NZDT',  offset: 'UTC+13',    offsetMinutes: 780,  examples: 'Auckland, Apia' },
+    { abbr: 'CHADT', offset: 'UTC+13:45', offsetMinutes: 825,  examples: 'Chatham Islands' },
+    { abbr: 'LINT',  offset: 'UTC+14',    offsetMinutes: 840,  examples: 'Kiritimati (Christmas Island)' },
+  ];
+
+  function formatEventTimeInOffset(date, offsetMinutes) {
+    const d = new Date(date.getTime() + offsetMinutes * 60000);
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'UTC',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    }).format(d);
+  }
+
+  function formatEventEndInOffset(offsetMinutes) {
+    return formatEventTimeInOffset(REAL_EVENT_END_DATE, offsetMinutes);
+  }
+
+  // Vibrant end modal: always shows the END instant (Jan 1, 2027).
+  function renderEventTimezones() {
+    const targetDate = REAL_EVENT_END_DATE;
+    const list = document.getElementById('event-timezones-list');
+    const you = document.getElementById('event-timezones-you');
+    if (list) {
+      list.innerHTML = EVENT_TIMEZONES.map(z => {
+        const time = formatEventTimeInOffset(targetDate, z.offsetMinutes);
+        return `<div class="event-timezones-row"><span class="event-timezones-zone"><strong>${escapeHtml(z.abbr)} (${escapeHtml(z.offset)})</strong> \u2014 ${escapeHtml(z.examples)}</span><span class="event-timezones-time">${escapeHtml(time)}</span></div>`;
+      }).join('');
+    }
+    if (you) {
+      const offsetMinutes = -targetDate.getTimezoneOffset();
+      const sign = offsetMinutes < 0 ? '-' : '+';
+      const absOffset = Math.abs(offsetMinutes);
+      const offsetHours = Math.floor(absOffset / 60);
+      const offsetMins = absOffset % 60;
+      const gmtLabel = 'GMT' + sign + offsetHours + (offsetMins ? ':' + String(offsetMins).padStart(2, '0') : '');
+      const local = new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(targetDate);
+      you.innerHTML = `<strong>Your time zone (${escapeHtml(gmtLabel)}):</strong> ${escapeHtml(local)}`;
+    }
+  }
+
+  function openEventTimezonesModal() {
+    renderEventTimezones();
+    document.getElementById('event-timezones-modal').classList.add('show');
+  }
+
+  function closeEventTimezonesModal() {
+    document.getElementById('event-timezones-modal').classList.remove('show');
+  }
+
+  document.getElementById('event-timezones-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'event-timezones-modal') closeEventTimezonesModal();
+  });
+
+  // Plain start modal: always shows the START instant (Dec 1, 2026).
+  // Separate copy so the pre-start countdown never opens the vibrant modal.
+  function renderEventStartTimezones() {
+    const targetDate = REAL_EVENT_START_DATE;
+    const list = document.getElementById('event-start-timezones-list');
+    const you = document.getElementById('event-start-timezones-you');
+    if (list) {
+      list.innerHTML = EVENT_TIMEZONES.map(z => {
+        const time = formatEventTimeInOffset(targetDate, z.offsetMinutes);
+        return `<div class="event-start-timezones-row"><span class="event-start-timezones-zone"><strong>${escapeHtml(z.abbr)} (${escapeHtml(z.offset)})</strong> \u2014 ${escapeHtml(z.examples)}</span><span class="event-start-timezones-time">${escapeHtml(time)}</span></div>`;
+      }).join('');
+    }
+    if (you) {
+      const offsetMinutes = -targetDate.getTimezoneOffset();
+      const sign = offsetMinutes < 0 ? '-' : '+';
+      const absOffset = Math.abs(offsetMinutes);
+      const offsetHours = Math.floor(absOffset / 60);
+      const offsetMins = absOffset % 60;
+      const gmtLabel = 'GMT' + sign + offsetHours + (offsetMins ? ':' + String(offsetMins).padStart(2, '0') : '');
+      const local = new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(targetDate);
+      you.innerHTML = `<strong>Your time zone (${escapeHtml(gmtLabel)}):</strong> ${escapeHtml(local)}`;
+    }
+  }
+
+  function openEventStartTimezonesModal() {
+    renderEventStartTimezones();
+    document.getElementById('event-start-timezones-modal').classList.add('show');
+  }
+
+  function closeEventStartTimezonesModal() {
+    document.getElementById('event-start-timezones-modal').classList.remove('show');
+  }
+
+  document.getElementById('event-start-timezones-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'event-start-timezones-modal') closeEventStartTimezonesModal();
+  });
+
+  // Start both countdowns right away so they work even when opening the
+  // file locally and the auth / Supabase init is slow or blocked. init()
+  // also calls these, but the guards inside make second calls harmless.
+  startEventStartCountdown();
+  startEventCountdown();
+
+  function updateEventGate() {
+    const locked = document.getElementById('event-locked');
+    const content = document.getElementById('event-content-wrap');
+    if (!locked || !content) return;
+    if (currentUserLoggedIn) {
+      locked.style.display = 'none';
+      content.style.display = 'block';
+    } else {
+      locked.style.display = 'block';
+      content.style.display = 'none';
+    }
+  }
+
+  function startEventAutoRefresh() {
+    stopEventAutoRefresh();
+    eventRefreshInterval = setInterval(() => {
+      if (document.getElementById('page-event')?.classList.contains('active') && currentUserLoggedIn) {
+        renderEventLevels(true);
+      }
+    }, EVENT_REFRESH_MS);
+  }
+
+  function stopEventAutoRefresh() {
+    if (eventRefreshInterval) {
+      clearInterval(eventRefreshInterval);
+      eventRefreshInterval = null;
+    }
+  }
+
+  function getEventStatus(level) {
+    const v = (level.verification_video || '').trim();
+    if (v === '') return 'open';
+    if (v === 'verified') return 'verified';
+    return 'pending';
+  }
+
+  function getEventStatusText(status) {
+    if (status === 'verified') return 'Verified';
+    if (status === 'pending') return 'Verification under review';
+    return 'Not verified yet';
+  }
+
+  async function renderEventLevels(silent = false) {
+    if (updateEventState() !== 'live') return;
+    updateEventGate();
+    if (!currentUserLoggedIn) return;
+    const container = document.getElementById('event-content');
+    if (!container) return;
+    if (!silent) container.innerHTML = '<div class="loading">Loading event levels…</div>';
+
+    const { data: levels, error } = await supabaseClient
+      .from('event_levels')
+      .select('*')
+      .order('name', { ascending: true });
+
+    if (error) {
+      if (!silent) {
+        container.innerHTML = `<div class="empty-state"><strong>Couldn't load event levels</strong>${escapeHtml(error.message)}</div>`;
+      }
+      return;
+    }
+
+    window.__eventLevels = levels || [];
+
+    if (!levels || levels.length === 0) {
+      container.innerHTML = '<div class="empty-state"><strong>No event levels yet</strong>Event levels will appear here once they are added.</div>';
+      return;
+    }
+
+    container.innerHTML = levels.map(level => {
+      const name = escapeHtml(level.name || '');
+      const id = level.level_id ? escapeHtml(level.level_id) : '';
+      const creators = escapeHtml(level.creators || '');
+      const status = getEventStatus(level);
+      const statusText = getEventStatusText(status);
+
+      let titleHtml = `${name}`;
+      if (id) {
+        titleHtml += ` (<span class="level-id" onclick="event.stopPropagation(); copyLevelId('${id}')" title="Click to copy">${id}</span>)`;
+      }
+
+      let subHtml = creators || 'Unknown';
+
+      return `
+        <div class="event-row ${status}" onclick="openEventLevelModal(${level.id})">
+          <div class="level-info">
+            <div class="level-title">${titleHtml}</div>
+            <div class="level-sub">${subHtml}</div>
+          </div>
+          <div class="event-status ${status === 'open' ? '' : status}">${escapeHtml(statusText)}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (currentEventLevelId !== null && document.getElementById('event-level-modal')?.classList.contains('show')) {
+      const fresh = levels.find(l => l.id === currentEventLevelId);
+      if (fresh) updateEventModalContent(fresh);
+    }
+  }
+
+  function updateEventModalContent(level) {
+    const name = escapeHtml(level.name || '');
+    const id = level.level_id ? escapeHtml(level.level_id) : '';
+
+    let titleHtml = `${name}`;
+    if (id) {
+      titleHtml += ` (<span class="level-modal-id" onclick="copyLevelId('${id}')" title="Click to copy">${id}</span>)`;
+    }
+    document.getElementById('event-modal-title').innerHTML = titleHtml;
+    document.getElementById('event-modal-creators').textContent = level.creators || 'Unknown';
+    document.getElementById('event-modal-publisher').textContent = level.publisher || 'Unknown';
+
+    const status = getEventStatus(level);
+    const statusEl = document.getElementById('event-modal-status');
+    statusEl.textContent = getEventStatusText(status);
+    statusEl.className = 'event-modal-status ' + status;
+
+    const actionEl = document.getElementById('event-modal-action');
+    const noteEl = document.getElementById('event-modal-note');
+    noteEl.style.display = 'none';
+    noteEl.textContent = '';
+
+    if (status === 'open') {
+      if (isEventEnded()) {
+        actionEl.innerHTML = '';
+        noteEl.style.display = 'block';
+        noteEl.textContent = 'This event has ended. Verifications can no longer be submitted.';
+      } else {
+        actionEl.innerHTML = `<button class="btn primary" onclick="openEventVerifyModal()">Submit verification video</button>`;
+      }
+    } else {
+      actionEl.innerHTML = `<button class="btn primary" onclick="handleViewEventVerification()">View verification video</button>`;
+      if (status === 'verified') {
+        noteEl.style.display = 'block';
+        noteEl.textContent = 'This level has been verified and added to the list.';
+      }
+    }
+  }
+
+  function openEventLevelModal(eventLevelId) {
+    const levels = window.__eventLevels || [];
+    const level = levels.find(l => l.id === eventLevelId);
+    if (!level) return;
+
+    currentEventLevelId = eventLevelId;
+    updateEventModalContent(level);
+    document.getElementById('event-level-modal').classList.add('show');
+  }
+
+  function closeEventLevelModal() {
+    document.getElementById('event-level-modal').classList.remove('show');
+    currentEventLevelId = null;
+  }
+
+  document.getElementById('event-level-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'event-level-modal') closeEventLevelModal();
+  });
+
+  function openEventVerifyModal() {
+    const levels = window.__eventLevels || [];
+    const level = levels.find(l => l.id === currentEventLevelId);
+    if (!level) return;
+
+    if (isEventEnded()) {
+      return toast('This event has ended. Verifications can no longer be submitted.');
+    }
+    if (getEventStatus(level) !== 'open') {
+      return toast('This level is no longer open for verifications.');
+    }
+    if (!currentUserLoggedIn) {
+      return toast('You must be signed in to submit a verification.');
+    }
+
+    const input = document.getElementById('event-verify-video');
+    input.value = '';
+    document.getElementById('event-verify-modal').classList.add('show');
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function closeEventVerifyModal() {
+    document.getElementById('event-verify-modal').classList.remove('show');
+    document.getElementById('event-verify-video').value = '';
+  }
+
+  document.getElementById('event-verify-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'event-verify-modal') closeEventVerifyModal();
+  });
+
+  function openEventVerifyCancelModal() {
+    document.getElementById('event-verify-cancel-modal').classList.add('show');
+  }
+
+  function closeEventVerifyCancelModal() {
+    document.getElementById('event-verify-cancel-modal').classList.remove('show');
+  }
+
+  function confirmEventVerifyCancel() {
+    closeEventVerifyCancelModal();
+    closeEventVerifyModal();
+  }
+
+  document.getElementById('event-verify-cancel-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'event-verify-cancel-modal') closeEventVerifyCancelModal();
+  });
+
+  async function submitEventVerification() {
+    const videoUrl = document.getElementById('event-verify-video').value.trim();
+    if (!videoUrl) {
+      return toast('Please enter a verification video link.');
+    }
+    if (!toYouTubeEmbed(videoUrl)) {
+      return toast('Please enter a valid YouTube link.');
+    }
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) {
+      return toast('You must be signed in to submit a verification.');
+    }
+    if (isEventEnded()) {
+      return toast('This event has ended. Verifications can no longer be submitted.');
+    }
+
+    const levelId = currentEventLevelId;
+    if (!levelId) return;
+
+    setLoading('event-verify-submit-btn', true, 'Submitting…', 'Submit');
+
+    const { data: updated, error } = await supabaseClient
+      .from('event_levels')
+      .update({ verification_video: videoUrl, submitted_by: user.id })
+      .eq('id', levelId)
+      .eq('verification_video', '')
+      .select('id');
+
+    setLoading('event-verify-submit-btn', false, '', 'Submit');
+
+    if (error) {
+      return toast('Submission failed: ' + error.message);
+    }
+
+    if (!updated || updated.length === 0) {
+      closeEventVerifyModal();
+      toast('This level already has a verification under review.');
+      await renderEventLevels();
+      openEventLevelModal(levelId);
+      return;
+    }
+
+    closeEventVerifyModal();
+    toast('Verification submitted! It will be reviewed soon.');
+    await renderEventLevels();
+    openEventLevelModal(levelId);
+  }
+
+  async function handleViewEventVerification() {
+    const levels = window.__eventLevels || [];
+    const level = levels.find(l => l.id === currentEventLevelId);
+    if (!level) return;
+
+    const status = getEventStatus(level);
+
+    if (status === 'pending') {
+      requestExternalRedirect(level.verification_video);
+      return;
+    }
+
+    if (status === 'verified') {
+      const { data: mainLevel } = await supabaseClient
+        .from('levels')
+        .select('video_url')
+        .eq('level_id', level.level_id)
+        .maybeSingle();
+
+      if (mainLevel && mainLevel.video_url) {
+        requestExternalRedirect(mainLevel.video_url);
+      } else {
+        toast('This level has been added to the list.');
+      }
+      return;
+    }
   }
 
   /* ============================================================
@@ -4004,7 +5448,10 @@
      ============================================================ */
   (async function init() {
     await refreshAuthState();
-    await Promise.all([renderMainlist(), loadRecordLevels(), loadVerifierOptions(), renderChangelog()]);
+    startEventStartCountdown();
+    startEventCountdown();
+    updateEventState();
+    await Promise.all([renderMainlist(), loadRecordLevels(), loadVerifierOptions(), renderChangelog(), renderEventLevels()]);
     supabaseClient.auth.onAuthStateChange(() => {
       refreshAuthState();
     });
