@@ -405,6 +405,18 @@
     transform: translateY(-2px);
     border-color: rgba(124, 92, 255, 0.4);
   }
+  /* VoV highlight — main list card when levels.special contains "vov" */
+  /* More pink than purple so it stands out more */
+  .level-row.is-vov {
+    background: rgba(255, 0, 229, 0.12);
+    border: 1px solid rgba(255, 0, 229, 0.45);
+    box-shadow: 0 0 20px rgba(255, 0, 229, 0.18);
+  }
+  .level-row.is-vov:hover {
+    border-color: rgba(255, 0, 229, 0.70);
+    background: rgba(255, 0, 229, 0.18);
+    box-shadow: 0 0 26px rgba(255, 0, 229, 0.28);
+  }
   .level-iframe-wrap {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -1277,6 +1289,21 @@
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(124, 92, 255, 0.4);
   }
+  /* VoV pill — below Submitted by in the level modal */
+  .level-modal-special-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: linear-gradient(90deg, #ff00e5, #ff2ea6);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 16px rgba(255, 0, 229, 0.55);
+    white-space: nowrap;
+  }
   .level-modal-close:active {
     transform: scale(0.92);
   }
@@ -2004,6 +2031,222 @@
     box-shadow: 0 0 16px rgba(255, 0, 229, 0.45);
     opacity: 0.9;
   }
+  /* Event tabs — Levels / Leaderboard, right above the event levels */
+  #page-event .tabs.event-tabs {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: inset 0 0 24px rgba(255, 0, 229, 0.12);
+  }
+  #page-event .event-tab {
+    color: #eedcff;
+  }
+  #page-event .event-tab:hover {
+    color: #fff;
+    background: rgba(255, 0, 229, 0.15);
+  }
+  #page-event .event-tab.active {
+    color: #fff;
+    background: linear-gradient(135deg, #e100ff 0%, #b800ff 45%, #8a00ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 16px rgba(225, 0, 255, 0.40);
+  }
+  #page-event .event-tab-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  #page-event .event-tab-panel.active {
+    display: block;
+  }
+
+  /* Event leaderboard — same structure as regular leaderboard, event theme */
+  .event-leaderboard-row {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 1.5rem;
+    background: rgba(168, 0, 255, 0.10);
+    border: 1px solid rgba(196, 0, 255, 0.36);
+    border-radius: 14px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 0 18px rgba(196, 0, 255, 0.12);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  .event-leaderboard-row:hover {
+    transform: translateX(4px);
+    border-color: rgba(255, 0, 229, 0.62);
+    background: rgba(196, 0, 255, 0.17);
+    box-shadow: 0 0 24px rgba(255, 0, 229, 0.22);
+  }
+  .event-rank {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #eedcff;
+    text-align: center;
+  }
+  .event-rank.top1 { color: #ffd76e; }
+  .event-rank.top2 { color: #c8d0e0; }
+  .event-rank.top3 { color: #d89268; }
+  .event-row-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .event-row-sub {
+    font-size: 0.85rem;
+    color: #eedcff;
+    margin-top: 0.15rem;
+  }
+  .event-row-stat {
+    font-weight: 700;
+    color: #ff8bf3;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .event-leaderboard-section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #f3d9ff;
+    margin: 2rem 0 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .event-leaderboard-section-title:first-child {
+    margin-top: 0;
+  }
+
+  /* Event profile modal — small modal, full event theme */
+  .event-profile-modal {
+    position: relative;
+    background: linear-gradient(180deg, rgba(58, 8, 88, 0.96), rgba(18, 18, 31, 0.96));
+    border: 1px solid rgba(255, 0, 255, 0.48);
+    border-radius: 24px;
+    padding: 2.5rem 2.5rem 2rem;
+    max-width: 560px;
+    width: 100%;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 42px rgba(196, 0, 255, 0.35);
+    animation: fadeIn 0.3s ease;
+  }
+  .event-profile-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff00e5, #c400ff, #7a00ff, #ff4dc4);
+  }
+  .event-profile-modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    background: rgba(0, 0, 0, 0.28);
+    color: #eedcff;
+    font-family: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 2;
+  }
+  .event-profile-modal-close:hover {
+    color: #fff;
+    background: rgba(255, 0, 229, 0.20);
+    border-color: rgba(255, 0, 229, 0.55);
+  }
+  .event-profile-modal-name {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(90deg, #ff8bf3, #e0aaff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 2.5rem;
+    word-break: break-word;
+  }
+  .event-profile-modal-sub {
+    font-size: 1rem;
+    color: #eedcff;
+    line-height: 1.6;
+    word-break: break-word;
+    margin-bottom: 1.75rem;
+  }
+  .event-profile-modal-rank-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .event-profile-rank-box {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    padding: 0.9rem 1rem;
+    background: rgba(255, 0, 229, 0.12);
+    border: 1px solid rgba(255, 0, 255, 0.38);
+    border-radius: 14px;
+  }
+  .event-profile-verifications-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #f3d9ff;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .event-profile-verifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .event-profile-verification-item {
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+  }
+  .event-profile-verification-item:hover {
+    border-color: rgba(255, 0, 229, 0.55);
+    background: rgba(255, 0, 229, 0.10);
+  }
+  .event-profile-verification-name {
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+  .event-profile-verification-sub {
+    font-size: 0.85rem;
+    color: #eedcff;
+    margin-top: 0.2rem;
+  }
+  .event-profile-verifications-empty {
+    font-size: 0.95rem;
+    color: #eedcff;
+    padding: 0.75rem 0;
+  }
   .event-row {
     position: relative;
     display: grid;
@@ -2057,6 +2300,27 @@
     background: rgba(255, 0, 229, 0.10);
     color: #f0abfc;
     text-align: center;
+  }
+  /* Batch label — bottom-left corner of each event row */
+  .event-row.has-batch {
+    padding-bottom: 2.1rem;
+  }
+  .event-batch {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #f0abfc;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .event-row.verified .event-batch {
+    color: #86efac;
+  }
+  .event-row.pending .event-batch {
+    color: #fde047;
   }
   .event-status.verified {
     color: #86efac;
@@ -2953,8 +3217,21 @@
   </div>
 
   <div id="event-content-wrap">
-    <div id="event-content">
-      <div class="loading">Loading event levels…</div>
+    <div class="tabs event-tabs">
+      <button class="tab event-tab active" data-event-tab="levels" onclick="showEventTab('levels')">Levels</button>
+      <button class="tab event-tab" data-event-tab="leaderboard" onclick="showEventTab('leaderboard')">Leaderboard</button>
+    </div>
+
+    <div class="event-tab-panel active" id="event-tab-levels">
+      <div id="event-content">
+        <div class="loading">Loading event levels…</div>
+      </div>
+    </div>
+
+    <div class="event-tab-panel" id="event-tab-leaderboard">
+      <div id="event-leaderboard-content">
+        <div class="loading">Loading leaderboard…</div>
+      </div>
     </div>
   </div>
   </div>
@@ -3167,6 +3444,7 @@
           <div class="level-modal-info-label">Submitted by:</div>
           <div class="level-modal-info-value" id="level-modal-submitted-by">—</div>
         </div>
+        <div class="level-modal-special-badge" id="level-modal-special-badge" style="display:none">LIVE EVENT LEVEL</div>
       </div>
     </div>
     <div class="level-modal-stats">
@@ -3212,6 +3490,23 @@
       </div>
       <div class="event-modal-action" id="event-modal-action"></div>
       <div class="event-modal-note" id="event-modal-note" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Event leaderboard profile modal — name, rank, ev, list of verifications -->
+<div class="modal-overlay" id="event-profile-modal">
+  <div class="event-profile-modal">
+    <button class="event-profile-modal-close" onclick="closeEventProfileModal()" title="Close">&times;</button>
+    <div class="event-profile-modal-name" id="event-profile-modal-name">—</div>
+    <div class="event-profile-modal-sub" id="event-profile-modal-sub">—</div>
+    <div class="event-profile-modal-rank-row">
+      <div class="event-profile-rank-box" id="event-profile-rank-box">Ranked #—</div>
+      <div class="event-profile-rank-box" id="event-profile-ev-box">— ev</div>
+    </div>
+    <div class="event-profile-verifications-title">Verifications</div>
+    <div class="event-profile-verifications-list" id="event-profile-verifications-list">
+      <div class="event-profile-verifications-empty">No verifications yet.</div>
     </div>
   </div>
 </div>
@@ -3267,7 +3562,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (name === 'leaderboard') renderLeaderboard();
-    if (name === 'event') { updateEventState(); updateEventStartCountdown(); updateEventCountdown(); if (isEventEnded() || !isEventStarted()) { stopEventAutoRefresh(); } else { updateEventGate(); if (currentUserLoggedIn) { renderEventLevels(); } startEventAutoRefresh(); } } else { stopEventAutoRefresh(); }
+    if (name === 'event') { updateEventState(); updateEventStartCountdown(); updateEventCountdown(); if (isEventEnded() || !isEventStarted()) { stopEventAutoRefresh(); } else { updateEventGate(); if (currentUserLoggedIn) { if (currentEventTab === 'leaderboard') { renderEventLeaderboard(); } else { renderEventLevels(); } } startEventAutoRefresh(); } } else { stopEventAutoRefresh(); }
     if (name === 'submit') updateSubmitGate();
     if (name === 'account') renderAccountStats();
   }
@@ -3958,8 +4253,10 @@
         ? `<div class="level-iframe-wrap"><iframe src="${escapeHtml(embedUrl)}" loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`
         : `<div class="level-iframe-wrap"></div>`;
 
+      const isVoV = isVoVLevel(level);
+
       return `
-        <div class="level-row" onclick="openLevelModal(${level.id})">
+        <div class="level-row${isVoV ? ' is-vov' : ''}" onclick="openLevelModal(${level.id})">
           ${iframeHtml}
           <div class="level-info">
             <div class="level-title">${titleHtml}</div>
@@ -4060,7 +4357,7 @@
     // other 1-second tick, do NOT touch modals.
     if (stateChanged && state !== 'live') {
       stopEventAutoRefresh();
-      ['event-level-modal', 'event-verify-modal', 'event-verify-cancel-modal', 'event-timezones-modal', 'event-start-timezones-modal'].forEach(id => {
+      ['event-level-modal', 'event-verify-modal', 'event-verify-cancel-modal', 'event-timezones-modal', 'event-start-timezones-modal', 'event-profile-modal'].forEach(id => {
         document.getElementById(id)?.classList.remove('show');
       });
       currentEventLevelId = null;
@@ -4292,11 +4589,33 @@
     }
   }
 
+  let currentEventTab = 'levels';
+
+  function showEventTab(name) {
+    currentEventTab = name;
+    document.querySelectorAll('#page-event .event-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.eventTab === name);
+    });
+    document.querySelectorAll('#page-event .event-tab-panel').forEach(p => {
+      p.classList.remove('active');
+    });
+    document.getElementById('event-tab-' + name)?.classList.add('active');
+    if (name === 'leaderboard') {
+      renderEventLeaderboard();
+    } else {
+      renderEventLevels();
+    }
+  }
+
   function startEventAutoRefresh() {
     stopEventAutoRefresh();
     eventRefreshInterval = setInterval(() => {
       if (document.getElementById('page-event')?.classList.contains('active') && currentUserLoggedIn) {
-        renderEventLevels(true);
+        if (currentEventTab === 'leaderboard') {
+          renderEventLeaderboard(true);
+        } else {
+          renderEventLevels(true);
+        }
       }
     }, EVENT_REFRESH_MS);
   }
@@ -4313,6 +4632,26 @@
     if (v === '') return 'open';
     if (v === 'verified') return 'verified';
     return 'pending';
+  }
+
+  // Batch label for event rows. Accepts "1", "2", "3" or "Batch 1" etc.
+  // Returns "" when blank so no label shows.
+  function getEventBatchLabel(level) {
+    const raw = (level.batch || '').trim();
+    if (!raw) return '';
+    const num = raw.match(/\d+/);
+    if (num) return 'Batch ' + num[0];
+    return raw;
+  }
+
+  // Special keywords in levels.special — space/comma/semicolon separated.
+  // Only "vov" is defined right now; others can be added later.
+  function hasSpecialKeyword(level, keyword) {
+    const tokens = (level.special || '').toLowerCase().split(/[\s,;]+/).filter(Boolean);
+    return tokens.includes(keyword.toLowerCase());
+  }
+  function isVoVLevel(level) {
+    return hasSpecialKeyword(level, 'vov');
   }
 
   function getEventStatusText(status) {
@@ -4362,13 +4701,17 @@
 
       let subHtml = creators || 'Unknown';
 
+      const batchLabel = getEventBatchLabel(level);
+      const batchHtml = batchLabel ? `<div class="event-batch">${escapeHtml(batchLabel)}</div>` : '';
+
       return `
-        <div class="event-row ${status}" onclick="openEventLevelModal(${level.id})">
+        <div class="event-row ${status}${batchLabel ? ' has-batch' : ''}" onclick="openEventLevelModal(${level.id})">
           <div class="level-info">
             <div class="level-title">${titleHtml}</div>
             <div class="level-sub">${subHtml}</div>
           </div>
           <div class="event-status ${status === 'open' ? '' : status}">${escapeHtml(statusText)}</div>
+          ${batchHtml}
         </div>
       `;
     }).join('');
@@ -4564,6 +4907,149 @@
   /* ============================================================
      LEADERBOARD
      ============================================================ */
+  /* ============================================================
+     EVENT LEADERBOARD — Event Verifications (ev)
+     ev = rows in event_levels where submitted_by = player AND
+     verification_video is exactly "verified".
+     Same as: total rows with that submitted_by minus rows with
+     that submitted_by that are NOT verified.
+     Ranked (ev > 0) on top, 0 ev unranked at the bottom.
+     ============================================================ */
+  async function renderEventLeaderboard(silent = false) {
+    if (updateEventState() !== 'live') return;
+    updateEventGate();
+    if (!currentUserLoggedIn) return;
+    const container = document.getElementById('event-leaderboard-content');
+    if (!container) return;
+    if (!silent) container.innerHTML = '<div class="loading">Loading leaderboard…</div>';
+
+    const [profilesRes, eventLevelsRes] = await Promise.all([
+      supabaseClient.from('profiles').select('id, username, gd_username, discord_username'),
+      supabaseClient.from('event_levels').select('id, name, level_id, creators, batch, verification_video, submitted_by')
+    ]);
+
+    if (profilesRes.error) {
+      if (!silent) container.innerHTML = `<div class="empty-state"><strong>Couldn't load leaderboard</strong>${escapeHtml(profilesRes.error.message)}</div>`;
+      return;
+    }
+    if (eventLevelsRes.error) {
+      if (!silent) container.innerHTML = `<div class="empty-state"><strong>Couldn't load event levels</strong>${escapeHtml(eventLevelsRes.error.message)}</div>`;
+      return;
+    }
+
+    const eventLevels = eventLevelsRes.data || [];
+    const profiles = profilesRes.data || [];
+
+    // Per player: verifications = rows where submitted_by = them AND verified
+    const ranked = profiles.map(p => {
+      const totalForPlayer = eventLevels.filter(l => l.submitted_by === p.id);
+      const notVerifiedForPlayer = totalForPlayer.filter(l => (l.verification_video || '').trim() !== 'verified');
+      const ev = totalForPlayer.length - notVerifiedForPlayer.length;
+      const verifications = totalForPlayer
+        .filter(l => (l.verification_video || '').trim() === 'verified')
+        .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      return { ...p, ev, verifications };
+    });
+
+    ranked.sort((a, b) => {
+      if (b.ev !== a.ev) return b.ev - a.ev;
+      return (a.username || '').localeCompare(b.username || '');
+    });
+
+    if (ranked.length === 0) {
+      container.innerHTML = '<div class="empty-state"><strong>No players yet</strong>Once people sign up, they will appear here.</div>';
+      return;
+    }
+
+    window.__eventRankedPlayers = ranked;
+
+    const scored = ranked.filter(p => p.ev > 0);
+    const unscored = ranked.filter(p => p.ev === 0);
+
+    let html = '';
+
+    if (scored.length > 0) {
+      html += scored.map((p, i) => {
+        const rank = i + 1;
+        let rankClass = '';
+        if (rank === 1) rankClass = 'top1';
+        else if (rank === 2) rankClass = 'top2';
+        else if (rank === 3) rankClass = 'top3';
+        return `
+          <div class="event-leaderboard-row" onclick="openEventProfileModal('${p.id}')">
+            <div class="event-rank ${rankClass}">${rank}</div>
+            <div>
+              <div class="event-row-name">${escapeHtml(p.username)}</div>
+              <div class="event-row-sub">${escapeHtml(p.gd_username)} | ${escapeHtml(p.discord_username)}</div>
+            </div>
+            <div class="event-row-stat">${p.ev} ev</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (unscored.length > 0) {
+      html += `<div class="event-leaderboard-section-title">No Event Verifications Yet</div>`;
+      html += unscored.map(p => {
+        return `
+          <div class="event-leaderboard-row" onclick="openEventProfileModal('${p.id}')">
+            <div class="event-rank">—</div>
+            <div>
+              <div class="event-row-name">${escapeHtml(p.username)}</div>
+              <div class="event-row-sub">${escapeHtml(p.gd_username)} | ${escapeHtml(p.discord_username)}</div>
+            </div>
+            <div class="event-row-stat">0 ev</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    container.innerHTML = html;
+  }
+
+  function openEventProfileModal(userId) {
+    const ranked = window.__eventRankedPlayers || [];
+    const player = ranked.find(p => p.id === userId);
+    if (!player) return;
+
+    document.getElementById('event-profile-modal-name').textContent = player.username || '—';
+    document.getElementById('event-profile-modal-sub').textContent = `${player.gd_username || '—'} | ${player.discord_username || '—'}`;
+
+    const scored = ranked.filter(p => p.ev > 0);
+    const rankIndex = scored.findIndex(p => p.id === userId);
+    document.getElementById('event-profile-rank-box').textContent = rankIndex >= 0 ? `Ranked #${rankIndex + 1}` : 'Unranked';
+    document.getElementById('event-profile-ev-box').textContent = `${player.ev} ev`;
+
+    const listEl = document.getElementById('event-profile-verifications-list');
+    if (!player.verifications || player.verifications.length === 0) {
+      listEl.innerHTML = '<div class="event-profile-verifications-empty">No verifications yet.</div>';
+    } else {
+      listEl.innerHTML = player.verifications.map(v => {
+        const batchLabel = getEventBatchLabel(v);
+        const subParts = [];
+        if (batchLabel) subParts.push(escapeHtml(batchLabel));
+        if (v.creators) subParts.push(escapeHtml(v.creators));
+        const subHtml = subParts.length > 0 ? `<div class="event-profile-verification-sub">${subParts.join(' • ')}</div>` : '';
+        return `
+          <div class="event-profile-verification-item">
+            <div class="event-profile-verification-name">${escapeHtml(v.name || 'Unknown level')}</div>
+            ${subHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('event-profile-modal').classList.add('show');
+  }
+
+  function closeEventProfileModal() {
+    document.getElementById('event-profile-modal').classList.remove('show');
+  }
+
+  document.getElementById('event-profile-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'event-profile-modal') closeEventProfileModal();
+  });
+
   async function renderLeaderboard() {
     const container = document.getElementById('leaderboard-content');
     container.innerHTML = '<div class="loading">Loading leaderboard…</div>';
@@ -5032,6 +5518,12 @@
       videoContainer.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
     } else {
       videoContainer.innerHTML = '';
+    }
+
+    // VoV pill — show only when levels.special contains "vov"
+    const specialBadge = document.getElementById('level-modal-special-badge');
+    if (specialBadge) {
+      specialBadge.style.display = isVoVLevel(level) ? 'inline-block' : 'none';
     }
 
     const rank = level.position;
