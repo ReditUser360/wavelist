@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wavelist | List</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a12'/%3E%3Ctext x='50' y='50' dominant-baseline='central' text-anchor='middle' font-family='Rubik, system-ui, sans-serif' font-weight='800' font-size='72' fill='%237c5cff'%3EW%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="list">
+
+<nav>
+  <div class="logo" onclick="showPage('home')">WAVELIST</div>
+  <div class="nav-links">
+    <button data-page="list" class="active" onclick="showPage('list')">List</button>
+    <button data-page="leaderboard" onclick="showPage('leaderboard')">Leaderboard</button>
+    <button data-page="submit" onclick="showPage('submit')">Submit</button>
+    <button data-page="account" onclick="showPage('account')">Account</button>
+    <button data-page="event" onclick="showPage('event')">👀 Event</button>
+  </div>
+</nav>
+
+<div class="page active" id="page-list">
+  <div class="page-header">
+    <h2>List</h2>
+    <p>Rankings of every wave level submitted to the list</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="mainlist" onclick="showTab('mainlist')">Mainlist</button>
+    <button class="tab" data-tab="changelog" onclick="showTab('changelog')">Changelog</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-mainlist">
+    <div id="mainlist-content">
+      <div class="loading">Loading mainlist…</div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-changelog">
+    <div id="changelog-content">
+      <div class="loading">Loading changelog…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Event timezones modal -->
+<div class="modal-overlay" id="event-timezones-modal">
+  <div class="modal level-modal">
+    <h3 class="level-modal-title">What time is that for me?</h3>
+    <p class="event-timezones-intro" id="event-timezones-intro">The event ends at one single instant &mdash; January 1, 2027 at 12:00 AM GMT. Every row below is that same moment, shown on a different clock. Offsets are as they are on that date, including daylight saving time.</p>
+    <div class="event-timezones-you" id="event-timezones-you"></div>
+    <div class="event-timezones-list" id="event-timezones-list"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEventTimezonesModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Event start timezones modal - plain site styling, no vibrant event CSS -->
+<div class="modal-overlay" id="event-start-timezones-modal">
+  <div class="modal level-modal">
+    <h3 class="level-modal-title">What time is that for me?</h3>
+    <p class="event-start-timezones-intro">The event starts at one single instant &mdash; December 1, 2026 at 12:00 AM GMT. Every row below is that same moment, shown on a different clock. Offsets are as they are on that date, including daylight saving time.</p>
+    <div class="event-start-timezones-you" id="event-start-timezones-you"></div>
+    <div class="event-start-timezones-list" id="event-start-timezones-list"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEventStartTimezonesModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="discord-callout">
+  This website is intended for members of our Discord server. Not a member yet?
+  <a href="https://discord.gg/SbCD9PZ6zT" target="_blank" rel="noopener" class="external-link">Join here</a>.
+</div>
+
+<footer>
+  Wavelist 2026 · SaturnGD47 · v1.3.1
+</footer>
+
+<!-- Clear record form confirmation modal -->
+<div class="modal-overlay" id="clear-modal">
+  <div class="modal">
+    <h3>Clear form?</h3>
+    <p>Are you sure you want to clear all the fields in this form? This can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeClearModal()">Cancel</button>
+      <button class="btn danger" onclick="confirmClear()">Clear Form</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clear level form confirmation modal -->
+<div class="modal-overlay" id="clear-level-modal">
+  <div class="modal">
+    <h3>Clear form?</h3>
+    <p>Are you sure you want to clear all the fields in this form? This can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeClearLevelModal()">Cancel</button>
+      <button class="btn danger" onclick="confirmClearLevel()">Clear Form</button>
+    </div>
+  </div>
+</div>
+
+<!-- Logout confirmation modal -->
+<div class="modal-overlay" id="logout-modal">
+  <div class="modal">
+    <h3>Log out?</h3>
+    <p>Are you sure you want to log out of your account?</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeLogoutModal()">Cancel</button>
+      <button class="btn danger" onclick="confirmLogout()">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- Donate popup modal -->
+<div class="modal-overlay" id="donate-modal">
+  <div class="modal">
+    <h3>Support the Wavelist</h3>
+    <div class="donate-info-box">
+      Donating is completely optional and will not provide you any benefit over other users. Your donation will not be attached to your account, so the owner of this site will not see who donated.
+    </div>
+    <a class="btn cashapp external-link" href="https://cash.app/$DevinSchmehr" target="_blank" rel="noopener">My Cash App</a>
+    <div class="modal-actions" style="margin-top:1rem">
+      <button class="btn" onclick="closeDonateModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- External link confirmation modal -->
+<div class="modal-overlay" id="external-modal">
+  <div class="modal">
+    <h3>Leaving the Wavelist</h3>
+    <p>You are about to be redirected to an external website. Do you want to continue?</p>
+    <div class="external-url" id="external-url">—</div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeExternalModal()">Cancel</button>
+      <button class="btn primary" onclick="confirmExternalRedirect()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- More info on records modal -->
+<div class="modal-overlay" id="records-info-modal">
+  <div class="content-modal">
+    <button class="content-modal-close" onclick="closeRecordsInfoModal()" title="Close">&times;</button>
+    <div class="content-modal-title">More Info</div>
+    <div class="content-modal-body" id="records-info-body">
+      <p>A record is any legitimate recording of progress being made on a level in the wavelist. This can be of any percentage, but this will change if people start being trolls and trying to submit a million 1% records.</p>
+      <p>All records are typically reviewed within 48 hours of submission, and you will get notified if your record is rejected.</p>
+      <p>If you submit a record on a level twice, the one with the greater percentage will take dominance. If you try to submit multiple 100% records on one level, only one will be considered legitimate. This is because otherwise people could abuse this trick and gain way too many points.</p>
+      <p>If you are the verifier of a level, a 100% record will automatically be added for you as soon as the level is placed. This is different from most other lists where you are not considered a victor of the level if you verify it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Statistics popup modal -->
+<div class="modal-overlay" id="stats-modal">
+  <div class="stats-modal">
+    <button class="stats-modal-close" onclick="closeStatsModal()" title="Close">&times;</button>
+    <div class="stats-modal-title">Statistics</div>
+    <div class="stats-grid">
+      <div class="stats-card">
+        <div class="stats-card-value" id="stats-levels">…</div>
+        <div class="stats-card-label">Levels</div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-card-value" id="stats-records">…</div>
+        <div class="stats-card-label">Records</div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-card-value" id="stats-profiles">…</div>
+        <div class="stats-card-label">Profiles</div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-card-value" id="stats-pending-records">…</div>
+        <div class="stats-card-label">Pending Records</div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-card-value" id="stats-total-points">…</div>
+        <div class="stats-card-label">Total Points Earned</div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-card-value" id="stats-changelog">…</div>
+        <div class="stats-card-label">Total Changes Logged</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile popup modal -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="profile-modal">
+    <button class="profile-modal-close" onclick="closeProfileModal()" title="Close">&times;</button>
+    <div class="profile-modal-name" id="profile-modal-name">—</div>
+    <div class="profile-modal-sub" id="profile-modal-sub">—</div>
+    <div class="profile-modal-stats">
+      <div class="profile-stat-card" id="stat-card-completions" onclick="toggleStatPanel('completions')">
+        <div class="profile-stat-value" id="profile-stat-completions">—</div>
+        <div class="profile-stat-label">Completions</div>
+      </div>
+      <div class="profile-stat-card" id="stat-card-records" onclick="toggleStatPanel('records')">
+        <div class="profile-stat-value" id="profile-stat-records">—</div>
+        <div class="profile-stat-label">Records</div>
+      </div>
+      <div class="profile-stat-card" id="stat-card-pending" onclick="toggleStatPanel('pending')">
+        <div class="profile-stat-value" id="profile-stat-pending">—</div>
+        <div class="profile-stat-label">Pending Records</div>
+      </div>
+      <div class="profile-stat-card" id="stat-card-levels" onclick="toggleStatPanel('levels')">
+        <div class="profile-stat-value" id="profile-stat-levels">—</div>
+        <div class="profile-stat-label">Submitted Levels</div>
+      </div>
+    </div>
+    <div class="profile-stat-panel" id="profile-stat-panel">
+      <div class="profile-stat-panel-title" id="profile-stat-panel-title">—</div>
+      <div class="profile-stat-list" id="profile-stat-list">
+        <div class="profile-stat-empty">No items to display.</div>
+      </div>
+    </div>
+    <div class="profile-modal-rank-row" id="profile-modal-rank-row" style="margin-top:1.25rem">
+      <div class="profile-rank-box" id="profile-rank-box">Ranked #—</div>
+      <div class="profile-rank-box" id="profile-points-box">— pts</div>
+    </div>
+  </div>
+</div>
+
+<!-- Level details popup modal -->
+<div class="modal-overlay" id="level-modal">
+  <div class="level-modal">
+    <button class="level-modal-close" onclick="closeLevelModal()" title="Close">&times;</button>
+    <div class="level-modal-header">
+      <div class="level-modal-video" id="level-modal-video"></div>
+      <div class="level-modal-info">
+        <div class="level-modal-title" id="level-modal-title">—</div>
+        <div class="level-modal-info-row">
+          <div class="level-modal-info-label">Creator(s):</div>
+          <div class="level-modal-info-value" id="level-modal-creators">—</div>
+        </div>
+        <div class="level-modal-info-row">
+          <div class="level-modal-info-label">Verifier:</div>
+          <div class="level-modal-info-value" id="level-modal-verifier">—</div>
+        </div>
+        <div class="level-modal-info-row">
+          <div class="level-modal-info-label">Submitted by:</div>
+          <div class="level-modal-info-value" id="level-modal-submitted-by">—</div>
+        </div>
+        <div class="level-modal-special-badge" id="level-modal-special-badge" style="display:none">LIVE EVENT LEVEL</div>
+      </div>
+    </div>
+    <div class="level-modal-stats">
+      <div class="level-stat-card" id="level-stat-card-victors" onclick="toggleLevelStatPanel('victors')">
+        <div class="level-stat-value" id="level-stat-victors">—</div>
+        <div class="level-stat-label">Victors</div>
+      </div>
+      <div class="level-stat-card" id="level-stat-card-records" onclick="toggleLevelStatPanel('records')">
+        <div class="level-stat-value" id="level-stat-records">—</div>
+        <div class="level-stat-label">Records</div>
+      </div>
+      <div class="level-stat-card" id="level-stat-card-pending" onclick="toggleLevelStatPanel('pending')">
+        <div class="level-stat-value" id="level-stat-pending">—</div>
+        <div class="level-stat-label">Pending Records</div>
+      </div>
+    </div>
+    <div class="level-stat-panel" id="level-stat-panel">
+      <div class="level-stat-panel-title" id="level-stat-panel-title">—</div>
+      <div class="level-stat-list" id="level-stat-list">
+        <div class="level-stat-empty">No items to display.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Event level details modal -->
+<div class="modal-overlay" id="event-level-modal">
+  <div class="level-modal">
+    <button class="level-modal-close" onclick="closeEventLevelModal()" title="Close">&times;</button>
+    <div class="level-modal-info">
+      <div class="level-modal-title" id="event-modal-title">—</div>
+      <div class="level-modal-info-row">
+        <div class="level-modal-info-label">Creator(s):</div>
+        <div class="level-modal-info-value" id="event-modal-creators">—</div>
+      </div>
+      <div class="level-modal-info-row">
+        <div class="level-modal-info-label">Publisher:</div>
+        <div class="level-modal-info-value" id="event-modal-publisher">—</div>
+      </div>
+      <div class="level-modal-info-row">
+        <div class="level-modal-info-label">Status:</div>
+        <div class="level-modal-info-value"><span class="event-modal-status" id="event-modal-status">—</span></div>
+      </div>
+      <div class="event-modal-action" id="event-modal-action"></div>
+      <div class="event-modal-note" id="event-modal-note" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Event leaderboard profile modal — name, rank, ev, list of verifications -->
+<div class="modal-overlay" id="event-profile-modal">
+  <div class="event-profile-modal">
+    <button class="event-profile-modal-close" onclick="closeEventProfileModal()" title="Close">&times;</button>
+    <div class="event-profile-modal-name" id="event-profile-modal-name">—</div>
+    <div class="event-profile-modal-sub" id="event-profile-modal-sub">—</div>
+    <div class="event-profile-modal-rank-row">
+      <div class="event-profile-rank-box" id="event-profile-rank-box">Ranked #—</div>
+      <div class="event-profile-rank-box" id="event-profile-ev-box">— ev</div>
+    </div>
+    <div class="event-profile-verifications-title">Verifications</div>
+    <div class="event-profile-verifications-list" id="event-profile-verifications-list">
+      <div class="event-profile-verifications-empty">No verifications yet.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Submit verification video modal -->
+<div class="modal-overlay" id="event-verify-modal">
+  <div class="modal">
+    <h3>Submit verification video</h3>
+    <p>Please enter a YouTube link to your verification video in either a watch form or short form (preferably a watch form). PLEASE review all the verification requirements listed on the submit page before submitting to avoid your video getting rejected.</p>
+    <div class="form-group" style="margin-top:1.25rem">
+      <label>Verification video link</label>
+      <input type="text" id="event-verify-video" placeholder="https://www.youtube.com/watch?v=..." />
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="openEventVerifyCancelModal()">Cancel</button>
+      <button class="btn primary" id="event-verify-submit-btn" onclick="submitEventVerification()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel verification submission confirmation -->
+<div class="modal-overlay" id="event-verify-cancel-modal">
+  <div class="modal">
+    <h3>Cancel submission?</h3>
+    <p>Are you sure you want to cancel? Your verification video link will not be submitted.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEventVerifyCancelModal()">Keep editing</button>
+      <button class="btn danger" onclick="confirmEventVerifyCancel()">Cancel submission</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
